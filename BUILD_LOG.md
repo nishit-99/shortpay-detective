@@ -6,7 +6,7 @@ Nishit Patel · Razorpay x BITS Pilani AI APM Assignment · Track 01 · 24 to 26
 
 | Tool | Used for |
 |---|---|
-| Claude (Claude Sonnet 5.6, then Claude Opus 5.6), chat assistant | Challenging the idea, web research, writing the code and fake data, testing, deployment guidance, video script, drafting this log |
+| Claude (Claude Sonnet 5.6, then Claude Opus 5.6), chat assistant | Challenging the idea, web research, writing the code and fake data, testing, deployment guidance, drafting the video script, product note, pitch deck and this log |
 | Gemini 3.5 Flash-Lite (free tier), inside the product | Reading the buyer's message and bank note into structured fields |
 
 Other services and libraries: Python, FastAPI, React, Vite, Tailwind CSS, GitHub, Render.
@@ -53,7 +53,7 @@ The reply is forced into a fixed JSON schema.
 - Proposed the decision rules, the screen layout and the default limits.
 - Researched existing Razorpay products and current tax rules on the web.
 - Pointed out weaknesses in my first plan: already deposited tax is not simply recoverable, and the AI's role was too thin.
-- Drafted the video script.
+- Drafted the video script, the product note, the pitch deck and this log.
 
 **I did**
 - Chose the problem and track, and narrowed the merchant to an IT services firm.
