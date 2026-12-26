@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme { --color-navy: #0c2451; --color-brand: #3395ff; }
+body { @apply bg-slate-100 text-slate-800 antialiased; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }

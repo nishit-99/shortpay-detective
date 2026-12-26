@@ -1,0 +1,1195 @@
+{
+ "note": "All data is synthetic.",
+ "buyers": [
+  {
+   "id": "B01",
+   "name": "Aster Logistics",
+   "annual_billing": 900000,
+   "history": "Usually pays correctly"
+  },
+  {
+   "id": "B02",
+   "name": "Bluepeak Foods",
+   "annual_billing": 1400000,
+   "history": "Usually pays correctly"
+  },
+  {
+   "id": "B03",
+   "name": "Cedarline Clinics",
+   "annual_billing": 700000,
+   "history": "New buyer"
+  },
+  {
+   "id": "B04",
+   "name": "Dhruva Textiles",
+   "annual_billing": 1100000,
+   "history": "Has mixed up TDS rates before"
+  },
+  {
+   "id": "B05",
+   "name": "Everest Packaging",
+   "annual_billing": 800000,
+   "history": "Slow to reply"
+  },
+  {
+   "id": "B06",
+   "name": "Falconridge Realty",
+   "annual_billing": 1200000,
+   "history": "Often deducts first, explains later"
+  },
+  {
+   "id": "B07",
+   "name": "Greenfield Agro",
+   "annual_billing": 600000,
+   "history": "New buyer"
+  },
+  {
+   "id": "B08",
+   "name": "Harbor Auto Parts",
+   "annual_billing": 1000000,
+   "history": "Sends one transfer for many bills"
+  },
+  {
+   "id": "B09",
+   "name": "Indus Learning",
+   "annual_billing": 500000,
+   "history": "Usually pays correctly"
+  },
+  {
+   "id": "B10",
+   "name": "Jupiter Pharma",
+   "annual_billing": 6500000,
+   "history": "Largest account"
+  },
+  {
+   "id": "B11",
+   "name": "Kaveri Retail",
+   "annual_billing": 4800000,
+   "history": "Large, long-standing account"
+  },
+  {
+   "id": "B12",
+   "name": "Lotus Insurance Brokers",
+   "annual_billing": 5200000,
+   "history": "Large account"
+  },
+  {
+   "id": "B13",
+   "name": "Meridian Engineering",
+   "annual_billing": 900000,
+   "history": "Messages are often unclear"
+  },
+  {
+   "id": "B14",
+   "name": "Nimbus Hospitality",
+   "annual_billing": 750000,
+   "history": "Slow to reply"
+  }
+ ],
+ "cases": [
+  {
+   "id": "C01",
+   "buyer_id": "B01",
+   "invoices": [
+    {
+     "number": "KST-1010",
+     "fee": 100000,
+     "gst": 18000,
+     "total": 118000,
+     "date": "2026-11-03"
+    }
+   ],
+   "payment": {
+    "amount": 116000,
+    "utr": "FAKEUTR202600001",
+    "date": "2026-12-02",
+    "bank_note": "NEFT KST-1010 NET"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@aster.example",
+     "text": "Paid after TDS @2% on basic value. Form 131 will follow after quarterly filing."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 2000,
+    "certificate_promised": true,
+    "confidence": 0.95,
+    "quote": "TDS @2% on basic value",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "correct_tds",
+    "action": "get_proof"
+   }
+  },
+  {
+   "id": "C02",
+   "buyer_id": "B02",
+   "invoices": [
+    {
+     "number": "KST-1020",
+     "fee": 250000,
+     "gst": 45000,
+     "total": 295000,
+     "date": "2026-11-04"
+    }
+   ],
+   "payment": {
+    "amount": 290000,
+    "utr": "FAKEUTR202600002",
+    "date": "2026-12-03",
+    "bank_note": "NEFT KST-1020 NET"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@bluepeak.example",
+     "text": "Net of 2% TDS. Certificate to follow."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 5000,
+    "certificate_promised": true,
+    "confidence": 0.95,
+    "quote": "Net of 2% TDS",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "correct_tds",
+    "action": "get_proof"
+   }
+  },
+  {
+   "id": "C03",
+   "buyer_id": "B09",
+   "invoices": [
+    {
+     "number": "KST-1030",
+     "fee": 80000,
+     "gst": 14400,
+     "total": 94400,
+     "date": "2026-11-05"
+    }
+   ],
+   "payment": {
+    "amount": 92800,
+    "utr": "FAKEUTR202600003",
+    "date": "2026-12-04",
+    "bank_note": "NEFT KST-1030 NET"
+   },
+   "evidence": [],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "none",
+    "claimed_amount": null,
+    "certificate_promised": false,
+    "confidence": 0.9,
+    "quote": "",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "correct_tds",
+    "action": "get_proof"
+   }
+  },
+  {
+   "id": "C04",
+   "buyer_id": "B10",
+   "invoices": [
+    {
+     "number": "KST-1040",
+     "fee": 400000,
+     "gst": 72000,
+     "total": 472000,
+     "date": "2026-11-06"
+    }
+   ],
+   "payment": {
+    "amount": 464000,
+    "utr": "FAKEUTR202600004",
+    "date": "2026-12-05",
+    "bank_note": "NEFT KST-1040 NET"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@jupiter.example",
+     "text": "Released after statutory deduction."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 8000,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "after statutory deduction",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "correct_tds",
+    "action": "get_proof"
+   }
+  },
+  {
+   "id": "C05",
+   "buyer_id": "B03",
+   "invoices": [
+    {
+     "number": "KST-1050",
+     "fee": 150000,
+     "gst": 27000,
+     "total": 177000,
+     "date": "2026-11-07"
+    }
+   ],
+   "payment": {
+    "amount": 174000,
+    "utr": "FAKEUTR202600005",
+    "date": "2026-12-06",
+    "bank_note": "NEFT KST-1050 NET"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@cedarline.example",
+     "text": "TDS deducted as applicable, we will share the certificate."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 3000,
+    "certificate_promised": true,
+    "confidence": 0.95,
+    "quote": "TDS deducted as applicable",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "correct_tds",
+    "action": "get_proof"
+   }
+  },
+  {
+   "id": "C06",
+   "buyer_id": "B14",
+   "invoices": [
+    {
+     "number": "KST-1060",
+     "fee": 60000,
+     "gst": 10800,
+     "total": 70800,
+     "date": "2026-11-08"
+    }
+   ],
+   "payment": {
+    "amount": 69600,
+    "utr": "FAKEUTR202600006",
+    "date": "2026-12-07",
+    "bank_note": "NEFT KST-1060 NET"
+   },
+   "evidence": [],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "none",
+    "claimed_amount": null,
+    "certificate_promised": false,
+    "confidence": 0.9,
+    "quote": "",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "correct_tds",
+    "action": "get_proof"
+   }
+  },
+  {
+   "id": "C07",
+   "buyer_id": "B04",
+   "invoices": [
+    {
+     "number": "KST-1070",
+     "fee": 100000,
+     "gst": 18000,
+     "total": 118000,
+     "date": "2026-11-09"
+    }
+   ],
+   "payment": {
+    "amount": 108000,
+    "utr": "FAKEUTR202600007",
+    "date": "2026-12-08",
+    "bank_note": "IMPS KST-1070 LESS TDS"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@dhruva.example",
+     "text": "We have held 10% TDS u/s professional fees. Challan not yet paid."
+    }
+   ],
+   "tds_deposit_status": "no",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 10000,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "10%",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "wrong_rate",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C08",
+   "buyer_id": "B04",
+   "invoices": [
+    {
+     "number": "KST-1080",
+     "fee": 75000,
+     "gst": 13500,
+     "total": 88500,
+     "date": "2026-11-10"
+    }
+   ],
+   "payment": {
+    "amount": 81000,
+    "utr": "FAKEUTR202600008",
+    "date": "2026-12-09",
+    "bank_note": "IMPS KST-1080 LESS TDS"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@dhruva.example",
+     "text": "TDS 10% applied on your bill KST-1080. Deposit is due next month."
+    }
+   ],
+   "tds_deposit_status": "no",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 7500,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "10%",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "wrong_rate",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C09",
+   "buyer_id": "B07",
+   "invoices": [
+    {
+     "number": "KST-1090",
+     "fee": 200000,
+     "gst": 36000,
+     "total": 236000,
+     "date": "2026-11-11"
+    }
+   ],
+   "payment": {
+    "amount": 216000,
+    "utr": "FAKEUTR202600009",
+    "date": "2026-12-10",
+    "bank_note": "IMPS KST-1090 LESS TDS"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@greenfield.example",
+     "text": "Deducted tax at 10 percent. Not deposited yet."
+    }
+   ],
+   "tds_deposit_status": "no",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 20000,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "10 percent",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "wrong_rate",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C10",
+   "buyer_id": "B05",
+   "invoices": [
+    {
+     "number": "KST-1100",
+     "fee": 120000,
+     "gst": 21600,
+     "total": 141600,
+     "date": "2026-11-12"
+    }
+   ],
+   "payment": {
+    "amount": 129600,
+    "utr": "FAKEUTR202600010",
+    "date": "2026-12-11",
+    "bank_note": "IMPS KST-1100 LESS TDS"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@everest.example",
+     "text": "TDS at 10% has already been deposited with the government."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 12000,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "10%",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "wrong_rate",
+    "action": "fix_next_time"
+   }
+  },
+  {
+   "id": "C11",
+   "buyer_id": "B14",
+   "invoices": [
+    {
+     "number": "KST-1110",
+     "fee": 90000,
+     "gst": 16200,
+     "total": 106200,
+     "date": "2026-11-13"
+    }
+   ],
+   "payment": {
+    "amount": 97200,
+    "utr": "FAKEUTR202600011",
+    "date": "2026-12-12",
+    "bank_note": "IMPS KST-1110 LESS TDS"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@nimbus.example",
+     "text": "10% TDS deducted and challan paid. Cannot reverse now."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 9000,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "10%",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "wrong_rate",
+    "action": "fix_next_time"
+   }
+  },
+  {
+   "id": "C12",
+   "buyer_id": "B02",
+   "invoices": [
+    {
+     "number": "KST-1120",
+     "fee": 300000,
+     "gst": 54000,
+     "total": 354000,
+     "date": "2026-11-14"
+    }
+   ],
+   "payment": {
+    "amount": 346920,
+    "utr": "FAKEUTR202600012",
+    "date": "2026-12-13",
+    "bank_note": "NEFT KST-1120 TDS ADJ"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@bluepeak.example",
+     "text": "TDS of Rs 7080 deducted at 2% on the invoice value including GST."
+    }
+   ],
+   "tds_deposit_status": "no",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 7080,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "including GST",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "gst_base",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C13",
+   "buyer_id": "B03",
+   "invoices": [
+    {
+     "number": "KST-1130",
+     "fee": 500000,
+     "gst": 90000,
+     "total": 590000,
+     "date": "2026-11-15"
+    }
+   ],
+   "payment": {
+    "amount": 578200,
+    "utr": "FAKEUTR202600013",
+    "date": "2026-12-14",
+    "bank_note": "NEFT KST-1130 TDS ADJ"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@cedarline.example",
+     "text": "TDS of Rs 11800 deducted at 2% on the invoice value including GST."
+    }
+   ],
+   "tds_deposit_status": "no",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 11800,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "including GST",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "gst_base",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C14",
+   "buyer_id": "B09",
+   "invoices": [
+    {
+     "number": "KST-1140",
+     "fee": 200000,
+     "gst": 36000,
+     "total": 236000,
+     "date": "2026-11-16"
+    }
+   ],
+   "payment": {
+    "amount": 231280,
+    "utr": "FAKEUTR202600014",
+    "date": "2026-12-15",
+    "bank_note": "NEFT KST-1140 TDS ADJ"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@indus.example",
+     "text": "TDS of Rs 4720 deducted at 2% on the invoice value including GST."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 4720,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "including GST",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "gst_base",
+    "action": "fix_next_time"
+   }
+  },
+  {
+   "id": "C15",
+   "buyer_id": "B06",
+   "invoices": [
+    {
+     "number": "KST-1150",
+     "fee": 150000,
+     "gst": 27000,
+     "total": 177000,
+     "date": "2026-11-17"
+    }
+   ],
+   "payment": {
+    "amount": 162000,
+    "utr": "FAKEUTR202600015",
+    "date": "2026-12-16",
+    "bank_note": "NEFT KST-1150 ADJ"
+   },
+   "evidence": [
+    {
+     "type": "debit note",
+     "from": "accounts@falconridge.example",
+     "text": "Debit note: Rs 12000 penalty for delayed ticket resolution in Nov. TDS 2% also deducted."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "penalty",
+    "claimed_amount": 12000,
+    "certificate_promised": false,
+    "confidence": 0.92,
+    "quote": "penalty for delayed ticket resolution",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unapproved",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C16",
+   "buyer_id": "B05",
+   "invoices": [
+    {
+     "number": "KST-1160",
+     "fee": 90000,
+     "gst": 16200,
+     "total": 106200,
+     "date": "2026-11-18"
+    }
+   ],
+   "payment": {
+    "amount": 99400,
+    "utr": "FAKEUTR202600016",
+    "date": "2026-12-17",
+    "bank_note": "NEFT KST-1160 ADJ"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@everest.example",
+     "text": "We have cut Rs 5000 as damages for a damaged router. TDS 2% as usual."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "penalty",
+    "claimed_amount": 5000,
+    "certificate_promised": false,
+    "confidence": 0.92,
+    "quote": "damages for a damaged router",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unapproved",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C17",
+   "buyer_id": "B07",
+   "invoices": [
+    {
+     "number": "KST-1170",
+     "fee": 110000,
+     "gst": 19800,
+     "total": 129800,
+     "date": "2026-11-19"
+    }
+   ],
+   "payment": {
+    "amount": 120100,
+    "utr": "FAKEUTR202600017",
+    "date": "2026-12-18",
+    "bank_note": "NEFT KST-1170 ADJ"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@greenfield.example",
+     "text": "Holding back 7500 since onsite engineer was absent two days. Balance paid after TDS."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "penalty",
+    "claimed_amount": 7500,
+    "certificate_promised": false,
+    "confidence": 0.92,
+    "quote": "engineer was absent",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unapproved",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C18",
+   "buyer_id": "B12",
+   "invoices": [
+    {
+     "number": "KST-1180",
+     "fee": 200000,
+     "gst": 36000,
+     "total": 236000,
+     "date": "2026-11-20"
+    }
+   ],
+   "payment": {
+    "amount": 212000,
+    "utr": "FAKEUTR202600018",
+    "date": "2026-12-19",
+    "bank_note": "NEFT KST-1180 ADJ"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@lotus.example",
+     "text": "Applied 10% late delivery penalty of Rs 20000 as per our internal policy, plus 2% TDS."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "penalty",
+    "claimed_amount": 20000,
+    "certificate_promised": false,
+    "confidence": 0.92,
+    "quote": "late delivery penalty",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unapproved",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C19",
+   "buyer_id": "B08",
+   "invoices": [
+    {
+     "number": "KST-1190",
+     "fee": 50000,
+     "gst": 9000,
+     "total": 59000,
+     "date": "2026-11-21"
+    },
+    {
+     "number": "KST-1191",
+     "fee": 70000,
+     "gst": 12600,
+     "total": 82600,
+     "date": "2026-11-22"
+    },
+    {
+     "number": "KST-1192",
+     "fee": 30000,
+     "gst": 5400,
+     "total": 35400,
+     "date": "2026-11-23"
+    }
+   ],
+   "payment": {
+    "amount": 174000,
+    "utr": "FAKEUTR202600019",
+    "date": "2026-12-20",
+    "bank_note": "RTGS KST-1190 KST-1191 KST-1192 NET TDS"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@harbor.example",
+     "text": "One transfer for KST-1190, KST-1191, KST-1192. 2% TDS deducted on each."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 3000,
+    "certificate_promised": true,
+    "confidence": 0.95,
+    "quote": "2% TDS deducted on each",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "bundled",
+    "action": "get_proof"
+   }
+  },
+  {
+   "id": "C20",
+   "buyer_id": "B08",
+   "invoices": [
+    {
+     "number": "KST-1200",
+     "fee": 40000,
+     "gst": 7200,
+     "total": 47200,
+     "date": "2026-11-22"
+    },
+    {
+     "number": "KST-1201",
+     "fee": 60000,
+     "gst": 10800,
+     "total": 70800,
+     "date": "2026-11-23"
+    }
+   ],
+   "payment": {
+    "amount": 108000,
+    "utr": "FAKEUTR202600020",
+    "date": "2026-12-01",
+    "bank_note": "NEFT MULTI INV"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@harbor.example",
+     "text": "Clearing KST-1200 and KST-1201 together. TDS 10% held, not yet deposited."
+    }
+   ],
+   "tds_deposit_status": "no",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 10000,
+    "certificate_promised": false,
+    "confidence": 0.95,
+    "quote": "10% held",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "bundled",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C21",
+   "buyer_id": "B01",
+   "invoices": [
+    {
+     "number": "KST-1210",
+     "fee": 80000,
+     "gst": 14400,
+     "total": 94400,
+     "date": "2026-11-23"
+    },
+    {
+     "number": "KST-1211",
+     "fee": 100000,
+     "gst": 18000,
+     "total": 118000,
+     "date": "2026-11-24"
+    }
+   ],
+   "payment": {
+    "amount": 202800,
+    "utr": "FAKEUTR202600021",
+    "date": "2026-12-02",
+    "bank_note": "IMPS 2 BILLS"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@aster.example",
+     "text": "Paid KST-1210 and KST-1211. TDS 2% cut. Also Rs 6000 penalty on KST-1211 for downtime."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "penalty",
+    "claimed_amount": 6000,
+    "certificate_promised": false,
+    "confidence": 0.9,
+    "quote": "penalty on KST-1211 for downtime",
+    "invoice_numbers": [
+     "KST-1211"
+    ]
+   },
+   "truth": {
+    "category": "bundled",
+    "action": "collect"
+   }
+  },
+  {
+   "id": "C22",
+   "buyer_id": "B10",
+   "invoices": [
+    {
+     "number": "KST-1220",
+     "fee": 300000,
+     "gst": 54000,
+     "total": 354000,
+     "date": "2026-11-24"
+    }
+   ],
+   "payment": {
+    "amount": 347764,
+    "utr": "FAKEUTR202600022",
+    "date": "2026-12-03",
+    "bank_note": "NEFT KST-1220"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@jupiter.example",
+     "text": "Bank charges of 236 adjusted."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "bank_charges",
+    "claimed_amount": 236,
+    "certificate_promised": false,
+    "confidence": 0.9,
+    "quote": "Bank charges",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "tiny_vip",
+    "action": "write_off"
+   }
+  },
+  {
+   "id": "C23",
+   "buyer_id": "B11",
+   "invoices": [
+    {
+     "number": "KST-1230",
+     "fee": 180000,
+     "gst": 32400,
+     "total": 212400,
+     "date": "2026-11-25"
+    }
+   ],
+   "payment": {
+    "amount": 208620,
+    "utr": "FAKEUTR202600023",
+    "date": "2026-12-04",
+    "bank_note": "NEFT KST-1230"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@kaveri.example",
+     "text": "Rounded off the payment."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "rounding",
+    "claimed_amount": 180,
+    "certificate_promised": false,
+    "confidence": 0.9,
+    "quote": "Rounded off",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "tiny_vip",
+    "action": "write_off"
+   }
+  },
+  {
+   "id": "C24",
+   "buyer_id": "B12",
+   "invoices": [
+    {
+     "number": "KST-1240",
+     "fee": 100000,
+     "gst": 18000,
+     "total": 118000,
+     "date": "2026-11-26"
+    }
+   ],
+   "payment": {
+    "amount": 115640,
+    "utr": "FAKEUTR202600024",
+    "date": "2026-12-05",
+    "bank_note": "NEFT KST-1240"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@lotus.example",
+     "text": "TDS computed on gross bill value."
+    }
+   ],
+   "tds_deposit_status": "yes",
+   "saved_reading": {
+    "reason": "tds",
+    "claimed_amount": 2360,
+    "certificate_promised": false,
+    "confidence": 0.9,
+    "quote": "gross bill value",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "tiny_vip",
+    "action": "write_off"
+   }
+  },
+  {
+   "id": "C25",
+   "buyer_id": "B13",
+   "invoices": [
+    {
+     "number": "KST-1250",
+     "fee": 130000,
+     "gst": 23400,
+     "total": 153400,
+     "date": "2026-11-02"
+    }
+   ],
+   "payment": {
+    "amount": 138400,
+    "utr": "FAKEUTR202600025",
+    "date": "2026-12-06",
+    "bank_note": "NEFT PART PMT"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@meridian.example",
+     "text": "Some amount adjusted against old issues, will discuss."
+    }
+   ],
+   "tds_deposit_status": "unknown",
+   "saved_reading": {
+    "reason": "unclear",
+    "claimed_amount": null,
+    "certificate_promised": false,
+    "confidence": 0.3,
+    "quote": "adjusted against old issues",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unclear",
+    "action": "needs_check"
+   }
+  },
+  {
+   "id": "C26",
+   "buyer_id": "B13",
+   "invoices": [
+    {
+     "number": "KST-1260",
+     "fee": 100000,
+     "gst": 18000,
+     "total": 118000,
+     "date": "2026-11-03"
+    }
+   ],
+   "payment": {
+    "amount": 108000,
+    "utr": "FAKEUTR202600026",
+    "date": "2026-12-07",
+    "bank_note": "IMPS KST-1260"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@meridian.example",
+     "text": "The 10000 held is for the SLA issue we raised, not tax."
+    }
+   ],
+   "tds_deposit_status": "no",
+   "saved_reading": {
+    "reason": "penalty",
+    "claimed_amount": 10000,
+    "certificate_promised": false,
+    "confidence": 0.85,
+    "quote": "not tax",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unclear",
+    "action": "needs_check"
+   }
+  },
+  {
+   "id": "C27",
+   "buyer_id": "B14",
+   "invoices": [
+    {
+     "number": "KST-1270",
+     "fee": 200000,
+     "gst": 36000,
+     "total": 236000,
+     "date": "2026-11-04"
+    }
+   ],
+   "payment": {
+    "amount": 227000,
+    "utr": "FAKEUTR202600027",
+    "date": "2026-12-08",
+    "bank_note": "NEFT ADJ"
+   },
+   "evidence": [
+    {
+     "type": "email",
+     "from": "accounts@nimbus.example",
+     "text": "TDS deducted, Rs 4000. Rest as discussed with your team."
+    }
+   ],
+   "tds_deposit_status": "unknown",
+   "saved_reading": {
+    "reason": "unclear",
+    "claimed_amount": 4000,
+    "certificate_promised": false,
+    "confidence": 0.4,
+    "quote": "as discussed with your team",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unclear",
+    "action": "needs_check"
+   }
+  },
+  {
+   "id": "C28",
+   "buyer_id": "B11",
+   "invoices": [
+    {
+     "number": "KST-1280",
+     "fee": 250000,
+     "gst": 45000,
+     "total": 295000,
+     "date": "2026-11-05"
+    }
+   ],
+   "payment": {
+    "amount": 270000,
+    "utr": "FAKEUTR202600028",
+    "date": "2026-12-09",
+    "bank_note": "RTGS KST-1280 LESS AMT"
+   },
+   "evidence": [],
+   "tds_deposit_status": "unknown",
+   "saved_reading": {
+    "reason": "none",
+    "claimed_amount": null,
+    "certificate_promised": false,
+    "confidence": 0.2,
+    "quote": "",
+    "invoice_numbers": []
+   },
+   "truth": {
+    "category": "unclear",
+    "action": "needs_check"
+   }
+  }
+ ]
+}

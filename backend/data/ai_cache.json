@@ -1,0 +1,242 @@
+{
+ "7f261d2a8561d27df0f1f09f40f85df5f62772f2d6528a1cd73d4cadbd957d03": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": true,
+  "confidence": 0.95,
+  "quote": "Paid after TDS @2% on basic value",
+  "invoice_numbers": []
+ },
+ "d0e350824d667ee2411f88b768d8bf9ec54f43a4fe551f2ac4f5a46544168974": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": true,
+  "confidence": 0.95,
+  "quote": "Net of 2% TDS. Certificate to follow.",
+  "invoice_numbers": []
+ },
+ "47c9dabc81c2480edcba6d25bad40bbeaf171a3bc1e3a145eaa200576ca6562a": {
+  "reason": "none",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "Message: (none)",
+  "invoice_numbers": []
+ },
+ "68ac6e3914346d5a22c0cc6b78a286860d9c00c29f838e4f5e89a3088c212e24": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.8,
+  "quote": "Released after statutory deduction",
+  "invoice_numbers": [
+   "KST-1040"
+  ]
+ },
+ "edf4ae4510cf2d313c7ab22ccd99b6172a9c95714663996e747b274392afa5b1": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": true,
+  "confidence": 0.95,
+  "quote": "TDS deducted as applicable, we will share the certificate.",
+  "invoice_numbers": []
+ },
+ "720646f9969ab393cdb4073fcfd3c226fe37a9a0254fbaf828373fc6c64eac16": {
+  "reason": "none",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.0,
+  "quote": "",
+  "invoice_numbers": []
+ },
+ "ae962d28990cb32e8718d319f22dbb599aa15c1ec306628c8e0c609048ff6f71": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.95,
+  "quote": "held 10% TDS u/s professional fees",
+  "invoice_numbers": []
+ },
+ "da80ed573de3056d6320b753b136b90070a5101793c477a57b5976f86716aa2a": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "TDS 10% applied on your bill KST-1080",
+  "invoice_numbers": [
+   "KST-1080"
+  ]
+ },
+ "7ec58db6cf1a2e4a17aa7dcdad98117b0344cddcf2e5e6c03b6595c6b843cf10": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.9,
+  "quote": "Deducted tax at 10 percent",
+  "invoice_numbers": []
+ },
+ "361f1690009ed92cab9d1ff49baf78cd4ab31b8acd205888c28b2afcded5dca5": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.9,
+  "quote": "TDS at 10% has already been deposited",
+  "invoice_numbers": []
+ },
+ "24e9ec9cb9abc89c0f27e58cb10cad450bf3425413574493ab7aca6f06dcf7a2": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.95,
+  "quote": "10% TDS deducted",
+  "invoice_numbers": []
+ },
+ "a408f256ad6fc9b55ed3210554c88fca5d48c5d4cf79eb0fef32fea7942bc448": {
+  "reason": "tds",
+  "claimed_amount": 7080,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "TDS of Rs 7080 deducted",
+  "invoice_numbers": []
+ },
+ "3e719a63c0657bee498bb2202cd3bf92e36d6b61f93928c597f573e23208311a": {
+  "reason": "tds",
+  "claimed_amount": 11800,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "TDS of Rs 11800 deducted at 2%",
+  "invoice_numbers": []
+ },
+ "d3ed4a66b77b1ad014f55ff2ffdcaf788c7ef917e1f890ef7b100d997cd49a82": {
+  "reason": "tds",
+  "claimed_amount": 4720,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "TDS of Rs 4720 deducted at 2%",
+  "invoice_numbers": []
+ },
+ "3637c984c58a67a9ab74f1b4760ec0ccb4bcafd83096374437cfc5d551fa674f": {
+  "reason": "penalty",
+  "claimed_amount": 5000,
+  "certificate_promised": false,
+  "confidence": 0.95,
+  "quote": "cut Rs 5000 as damages for a damaged router",
+  "invoice_numbers": []
+ },
+ "f74676435353ae77e776b71647e7576cd0f38f2a8e7fca4f820f89082f39b100": {
+  "reason": "penalty",
+  "claimed_amount": 7500,
+  "certificate_promised": false,
+  "confidence": 0.95,
+  "quote": "Holding back 7500 since onsite engineer was absent two days",
+  "invoice_numbers": []
+ },
+ "eef4ee8149afe7496fb54d0ee4fb00456e4ce91b04a610b7c318661e3de83870": {
+  "reason": "penalty",
+  "claimed_amount": 20000,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "Applied 10% late delivery penalty of Rs 20000",
+  "invoice_numbers": [
+   "KST-1180"
+  ]
+ },
+ "b0823f853621bef101081660fdf70a68100d6dbcfd89dfc2dc07b646f9ed27a5": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "2% TDS deducted on each",
+  "invoice_numbers": [
+   "KST-1190",
+   "KST-1191",
+   "KST-1192"
+  ]
+ },
+ "5013f0fbfde6e35d8a53a22acced035b26c1e08939592d9a6c2635876f1f0acc": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "TDS 10% held",
+  "invoice_numbers": [
+   "KST-1200",
+   "KST-1201"
+  ]
+ },
+ "ee7307c13e2882996a4b4276c771df82abf0e7245c1e6dc3b4d91a4cef7487c6": {
+  "reason": "penalty",
+  "claimed_amount": 6000.0,
+  "certificate_promised": false,
+  "confidence": 0.95,
+  "quote": "Also Rs 6000 penalty on KST-1211 for downtime",
+  "invoice_numbers": [
+   "KST-1210",
+   "KST-1211"
+  ]
+ },
+ "c4fdac7d57af1fc3a8edd1f2b81ae0534fab044c889ec6250fa4ec5ef5e3e525": {
+  "reason": "bank_charges",
+  "claimed_amount": 236,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "Bank charges of 236 adjusted.",
+  "invoice_numbers": []
+ },
+ "ad1cf99c479c1ad93156609d4d22ce897e17dda8482af69daae0c35bf2f55248": {
+  "reason": "rounding",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.9,
+  "quote": "Rounded off the payment.",
+  "invoice_numbers": []
+ },
+ "6396ae93134543b89500f2b911bda9a6129b37e48a85970fd5c8b40c05c27ef0": {
+  "reason": "tds",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.9,
+  "quote": "TDS computed on gross bill value",
+  "invoice_numbers": []
+ },
+ "c637cdc86b3f29e66c1fa09e24f2e615ba2652725d87bd6a968363fc1d745b5c": {
+  "reason": "unclear",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.9,
+  "quote": "adjusted against old issues",
+  "invoice_numbers": []
+ },
+ "56e475ae12bff697f1a2ac7ebe4990fa1e12198f927d2ce399f6071e3fbe8e32": {
+  "reason": "penalty",
+  "claimed_amount": 10000,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "The 10000 held is for the SLA issue we raised",
+  "invoice_numbers": []
+ },
+ "44dabd2ccb5d51b1dad611ce0b05efb9aaf559e17b23815a3a36f3449253e668": {
+  "reason": "tds",
+  "claimed_amount": 4000,
+  "certificate_promised": false,
+  "confidence": 1.0,
+  "quote": "TDS deducted, Rs 4000",
+  "invoice_numbers": []
+ },
+ "544f7920098f100e0d885e05c6ec81a3f8df010a77030ce1ecb9f0b30b827768": {
+  "reason": "none",
+  "claimed_amount": null,
+  "certificate_promised": false,
+  "confidence": 0.0,
+  "quote": "",
+  "invoice_numbers": []
+ },
+ "1650c00bac6a506a869d0b7be04bd2da80b32711ecff85d71a847e039a34fc30": {
+  "reason": "penalty",
+  "claimed_amount": 12000.0,
+  "certificate_promised": false,
+  "confidence": 0.95,
+  "quote": "Debit note: Rs 12000 penalty for delayed ticket resolution",
+  "invoice_numbers": []
+ }
+}
