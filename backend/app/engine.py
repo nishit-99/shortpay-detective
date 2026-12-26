@@ -24,13 +24,26 @@ def decide(case, buyer, reading, settings, memory):
     if reason == "penalty" and claim is not None and abs(claim - excess) <= 1:
         pattern, wrong_rate = "other", False
 
+    # Does the tax rate the buyer states explain the money actually held?
+    rate = reading.get("stated_tax_rate")  # older readings do not have it
+    mismatch = False
+    if rate is not None:
+        by_note = [fee * rate / 100, billed * rate / 100]
+        fits = any(abs(held - x) <= 1 for x in by_note)
+        # 2% stated correctly, with a separate deduction on top, is not a contradiction
+        other_cut = (abs(rate - TDS_RATE * 100) < 0.01 and excess > 1
+                     and (pattern == "other" or reason in ("penalty", "bank_charges", "rounding", "unclear")))
+        with_claim = claim is not None and any(abs(held - claim - x) <= 1 for x in by_note)
+        mismatch = not (fits or other_cut or with_claim)
+
     why, collect = [], 0
     def result(action, headline):
         return {"action": action, "headline": headline, "why": why, "pattern": pattern,
                 "billed": billed, "paid": paid, "held": held, "correct_tds": correct_tds,
                 "excess": max(excess, 0), "collectable": collect, "vip": vip, "confidence": conf,
                 "fee": fee, "reason": reason, "deposit": dep,
-                "quote": reading["quote"], "certificate_promised": reading["certificate_promised"]}
+                "quote": reading["quote"], "certificate_promised": reading["certificate_promised"],
+                "stated_rate": rate, "rate_mismatch": mismatch}
 
     why.append(f"Billed {rupees(billed)}, received {rupees(paid)}, so {rupees(held)} was held back.")
     why.append(f"Correct TDS is 2% of the {rupees(fee)} fee = {rupees(correct_tds)}.")
@@ -38,6 +51,11 @@ def decide(case, buyer, reading, settings, memory):
     if reading["source"] == "not_read":
         why.append("The message changed and the AI has not read it yet.")
         return result("needs_check", "New message: please check")
+    if mismatch:
+        collect = max(excess, 0)
+        why.append(f"The buyer says {rate:g}% tax, but {rupees(held)} was held, which is "
+                   f"{held / fee * 100:.3g}% of the fee. The message and the money disagree.")
+        return result("needs_check", "Stated tax rate does not match the money")
     if excess < -1:
         why.append("Less was held than the expected TDS.")
         return result("needs_check", "Amount does not fit: please check")
@@ -114,7 +132,12 @@ def draft(case, buyer, d):
                "gst_base": f"TDS of {rupees(held)} was worked out on the amount including GST. It applies to the "
                            f"{rupees(fee)} fee only, which is {rupees(tds)}."}.get(d["pattern"])
 
-    if d["action"] == "get_proof":
+    if d["rate_mismatch"]:
+        body = (f"Your message mentions tax at {d['stated_rate']:g}%, but the amount held is {rupees(held)}, which "
+                f"is {held / fee * 100:.3g}% of the {rupees(fee)} fee. Our service attracts 2%, which is "
+                f"{rupees(tds)}. Could you please confirm the rate you applied, the amount deducted as tax and "
+                "how much has been deposited?")
+    elif d["action"] == "get_proof":
         ask = ("Thank you for confirming the certificate will follow. Please send Form 131 once it is issued."
                if d["certificate_promised"] else
                "Could you please confirm this is TDS and share Form 131 once it is issued?")
