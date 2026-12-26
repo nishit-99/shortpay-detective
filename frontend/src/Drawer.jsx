@@ -62,8 +62,14 @@ export default function Drawer({ c, onClose, onChanged }) {
       setNote({ bad: !r.ok, text: r.info });
     });
 
+  const dirty = evidence !== buyerText;  // note changed, but the AI has not read it yet
   const open = c.tab !== "sent" && c.tab !== "resolved";
   const canAsk = d.excess > 0 && ["collect", "vip_hold", "needs_check"].includes(d.action);
+  const writeOff = () => {
+    if (d.action !== "write_off" && d.excess > 0 &&
+        !window.confirm(`Write off ${money(d.excess)}? You will stop asking the buyer for it.`)) return;
+    act("write_off");
+  };
   const certificate = () =>
     act("request_certificate", {
       message: `Please share the TDS certificate (Form 131) for ${c.invoices.map((i) => i.number).join(", ")}.`,
@@ -101,7 +107,7 @@ export default function Drawer({ c, onClose, onChanged }) {
           <p className="mt-3 text-sm">Bills: {c.invoices.map((i) => `${i.number} (fee ${money(i.fee)} + GST ${money(i.gst)})`).join(", ")}</p>
           <p className="text-sm text-slate-600">Bank transfer ID {c.payment.utr} · {c.payment.date}</p>
           <p className="mt-1 rounded bg-slate-900 px-2 py-1 font-mono text-xs text-green-300">{c.payment.bank_note}</p>
-          <p className="mt-1 text-sm text-slate-600">TDS deposited with government: <b>{c.tds_deposit_status}</b></p>
+          <p className="mt-1 text-sm text-slate-600">Tax showing in your tax statement (Form 168): <b>{{ yes: "yes", no: "not yet", unknown: "not checked" }[c.tds_deposit_status]}</b> <span className="text-xs">(sample data)</span></p>
         </Section>
 
         <Section title={`Buyer's ${c.evidence[0]?.type || "message"}`}>
@@ -118,6 +124,8 @@ export default function Drawer({ c, onClose, onChanged }) {
           <div className="flex flex-wrap gap-2 text-sm">
             <span className="rounded bg-blue-50 px-2 py-1">Reason: <b>{c.reading.reason.replace("_", " ")}</b></span>
             {c.reading.claimed_amount != null && <span className="rounded bg-blue-50 px-2 py-1">Buyer says: <b>{money(c.reading.claimed_amount)}</b></span>}
+            {c.reading.stated_tax_rate != null && <span className="rounded bg-blue-50 px-2 py-1">Tax rate stated: <b>{c.reading.stated_tax_rate}%</b></span>}
+            {["yes", "no"].includes(c.reading.stated_deposit) && <span className="rounded bg-blue-50 px-2 py-1">Says tax deposited: <b>{c.reading.stated_deposit}</b></span>}
             <span className="rounded bg-blue-50 px-2 py-1">Confidence: <b>{Math.round(c.reading.confidence * 100)}%</b></span>
           </div>
           {c.reading.quote && <p className="mt-2 border-l-4 border-brand pl-3 text-sm italic">“{c.reading.quote}”</p>}
@@ -150,17 +158,18 @@ export default function Drawer({ c, onClose, onChanged }) {
                 )}
               </div>
             )}
+            {dirty && <p className="mt-2 text-sm font-semibold text-amber-700">You changed the buyer's note. Click “Read with AI” first, so this email matches it.</p>}
             {held && <p className="mt-2 text-sm text-purple-700">On hold. Nothing was sent.</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               {d.action !== "write_off" && (
-                <Button kind="primary" disabled={busy}
+                <Button kind="primary" disabled={busy || dirty}
                   onClick={() => act("approve_send", { message, payment_link: canAsk && useLink, amount: canAsk && useLink ? Number(amount) || 0 : 0 })}>
                   Approve & send
                 </Button>
               )}
-              <Button kind={d.action === "write_off" ? "primary" : "ghost"} disabled={busy} onClick={() => act("write_off")}>Write off</Button>
-              <Button disabled={busy} onClick={certificate}>Request tax certificate only</Button>
-              <Button disabled={busy || c.tab === "vip_hold" && d.action !== "vip_hold"} onClick={() => act("hold")}>Hold</Button>
+              <Button kind={d.action === "write_off" ? "primary" : "ghost"} disabled={busy || dirty} onClick={writeOff}>Write off</Button>
+              <Button disabled={busy || dirty} onClick={certificate}>Request tax certificate only</Button>
+              <Button disabled={busy || dirty || (c.tab === "vip_hold" && d.action !== "vip_hold")} onClick={() => act("hold")}>Hold</Button>
             </div>
           </Section>
         )}

@@ -104,7 +104,7 @@ export default function App() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase text-slate-500">
-                <tr>{["Buyer", "Fee", "+ GST 18%", "= Bill", "− TDS 2%", "= Should receive", "Received", "To collect", "Next step", "Status"].map((h) => <th key={h} className="whitespace-nowrap px-3 py-2">{h}</th>)}</tr>
+                <tr>{["Buyer", "Fee", "+ GST 18%", "= Bill", "− TDS 2%", "= Should receive", "Received", "To collect", "Next step"].map((h) => <th key={h} className="whitespace-nowrap px-3 py-2">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {rows.map((c) => (
@@ -119,11 +119,10 @@ export default function App() {
                     ))}
                     <td className="px-3 py-3 font-bold">{c.decision.action === "needs_check" ? <span className="font-normal text-amber-700">Not confirmed</span>
                       : c.decision.collectable ? money(c.decision.collectable) : "—"}</td>
-                    <td className="px-3 py-3">{c.decision.headline}</td>
-                    <td className="px-3 py-3"><Badge c={c} /></td>
+                    <td className="min-w-44 px-3 py-3"><Badge c={c} /><p className="mt-1.5 text-xs text-slate-600">{c.decision.headline}</p></td>
                   </tr>
                 ))}
-                {!rows.length && <tr><td colSpan={10} className="px-4 py-8 text-center text-slate-500">Nothing here yet.</td></tr>}
+                {!rows.length && <tr><td colSpan={9} className="px-4 py-8 text-center text-slate-500">Nothing here yet.</td></tr>}
               </tbody>
             </table>
           </div>
