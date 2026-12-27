@@ -6,6 +6,7 @@ Nishit Patel · Razorpay x BITS Pilani AI APM Assignment · Track 01 · 24 to 26
 
 | Tool | Used for |
 |---|---|
+| Gemini Pro, chat assistant | Drafting the opening brief, including the first version of the idea and the build rules |
 | Claude (Claude Sonnet 5.6, then Claude Opus 5.6), chat assistant | Challenging the idea, web research, writing the code and fake data, testing, deployment guidance, drafting the video script, product note, pitch deck and this log |
 | Gemini 3.5 Flash-Lite (free tier), inside the product | Reading the buyer's message and bank note into structured fields |
 
@@ -15,11 +16,12 @@ Other services and libraries: Python, FastAPI, React, Vite, Tailwind CSS, GitHub
 
 **Workflow:** one step at a time (plan, backend, screens, demo polish). I ran each step on my laptop and reported what I saw before the next one.
 
-**My opening brief to Claude** set the idea, constraints and rules, including:
+**The opening brief** was drafted with Gemini Pro. I gave it to Claude and asked for it to be challenged before any building. It set the first idea, constraints and rules, including:
 - "Build decision-moving AI. Don't ship a chatbot or a talking dashboard."
 - Seven things the prototype had to make visible.
 - Synthetic data only, no real credentials, and a list of what not to build.
-- "first discuss with me on this then I'll tell you to start"
+
+My own instruction with it was: "first discuss with me on this then I'll tell you to start".
 
 **Follow-up prompts that changed the product** (paraphrased):
 
@@ -54,17 +56,18 @@ The reply is forced into a fixed JSON schema.
 ## 4. What I decided and what AI did
 
 **What I decided and did**
-- Chose the problem and the track, and narrowed the merchant to an IT services firm.
-- Set the rules for the build: no chatbot, synthetic data only, and a person approves every action.
+- Chose the track and this problem, had the idea challenged before building, and settled on an IT services firm as the merchant.
+- Approved the plan and its limits: no chatbot, synthetic data only, and a person approves every action.
 - Challenged the output at each step, which led to the bill breakdown, case-specific emails, clearer tax wording and the checks between the buyer's note and the records.
 - Found two logic gaps by testing it myself: the 15% and 10% mismatch, and the claim that tax was "not deposited".
 - Tested on my laptop, set up GitHub and Render, and recorded the demo.
 
 **What AI did**
+- Gemini Pro drafted the opening brief, including the first version of the idea.
 - Claude wrote the code, the 28 sample cases, their answer key and the tests.
-- It proposed the decision rules, screen layout and default limits, which I reviewed and questioned.
-- It researched Razorpay's products and current tax rules on the web, and pointed out weaknesses in my first plan.
-- It drafted the video script, product note, pitch deck and this log.
+- Claude proposed the decision rules, screen layout and default limits, which I reviewed and questioned.
+- Claude researched Razorpay's products and current tax rules on the web, and pointed out weaknesses in my first plan.
+- Claude drafted the video script, product note, pitch deck and this log.
 
 **The split of work in the product:** AI reads text, rules do the maths, a person approves every action.
 
