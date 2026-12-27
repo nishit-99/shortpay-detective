@@ -21,11 +21,16 @@ Other services and libraries: Python, FastAPI, React, Vite, Tailwind CSS, GitHub
 - Synthetic data only, no real credentials, and a list of what not to build.
 - "first discuss with me on this then I'll tell you to start"
 
-**Follow-ups that changed the product:**
-- "Should we stick with this idea, or you have something better in mind?"
-- "for every company can you also show the original fee ... then show the gst amount, tds amount then arrive at the final bill"
-- "why is the email always same ... can/should we change it?"
-- "when the TDS is applied on the amount including GST, what does it mean by settling it in next payment?"
+**Follow-up prompts that changed the product** (paraphrased):
+
+| What I asked | What changed |
+|---|---|
+| Is this the right idea, or is there a stronger one? | The idea was tested against existing products before any code |
+| Show the fee, GST, TDS and final bill for every buyer | Each case now has a full bill breakdown |
+| Why is every follow-up email the same? | Emails are built from each case's own figures |
+| If the buyer has already paid the extra tax, how can it be settled in the next payment? | Clearer label and a note on the seller's tax credit |
+| What if the note says 15% but the money shows 10%? | Notes are checked against the bill and payment |
+| How can our record know the tax was not deposited? | The app now says "not showing yet" and asks for proof |
 
 **Prompt given to Gemini inside the product** (from `backend/app/ai.py`):
 
@@ -46,20 +51,20 @@ The reply is forced into a fixed JSON schema.
 - A test showed that a ₹12,000 penalty plus correct TDS equalled exactly 10% of the fee, so the first rules read it as a wrong tax rate. The buyer's text now settles this.
 - Unclear cases showed an amount "to collect" as if it were certain. They now say "Not confirmed".
 
-## 4. What AI did and what I did
+## 4. What I decided and what AI did
 
-**AI did**
-- Wrote the code, the 28 fake cases and their answer key, and the tests.
-- Proposed the decision rules, the screen layout and the default limits.
-- Researched existing Razorpay products and current tax rules on the web.
-- Pointed out weaknesses in my first plan: already deposited tax is not simply recoverable, and the AI's role was too thin.
-- Drafted the video script, the product note, the pitch deck and this log.
+**What I decided and did**
+- Chose the problem and the track, and narrowed the merchant to an IT services firm.
+- Set the rules for the build: no chatbot, synthetic data only, and a person approves every action.
+- Challenged the output at each step, which led to the bill breakdown, case-specific emails, clearer tax wording and the checks between the buyer's note and the records.
+- Found two logic gaps by testing it myself: the 15% and 10% mismatch, and the claim that tax was "not deposited".
+- Tested on my laptop, set up GitHub and Render, and recorded the demo.
 
-**I did**
-- Chose the problem and track, and narrowed the merchant to an IT services firm.
-- Chose Gemini's free tier and approved the plan before any code.
-- Ran the app, checked the screens and asked for the changes above.
-- Recorded the demo video and put the app online.
+**What AI did**
+- Claude wrote the code, the 28 sample cases, their answer key and the tests.
+- It proposed the decision rules, screen layout and default limits, which I reviewed and questioned.
+- It researched Razorpay's products and current tax rules on the web, and pointed out weaknesses in my first plan.
+- It drafted the video script, product note, pitch deck and this log.
 
 **The split of work in the product:** AI reads text, rules do the maths, a person approves every action.
 
@@ -72,7 +77,7 @@ The reply is forced into a fixed JSON schema.
 
 **Limitations**
 - All data is synthetic. The suggested action matches the answer key in 28 of 28 cases, but the key was written alongside the rules, so this is **not** a measure of accuracy.
-- No merchant or accountant interview. I sent questions to an accountant through a friend and had no reply, so how often short-pays happen and how long they take are assumptions.
+- No merchant or accountant interviews yet. How often short payments happen and how long they take to sort out are my assumptions, and checking them is the first next step.
 - Only one TDS rate (2%, technical services) is handled. Tax rules came from public web pages and were not checked by a tax professional.
 - Tax deposit status is sample data. A real product would read it from the merchant's tax statement (Form 168), which lags, so the challan is still needed as proof.
 - The VIP, tiny-gap and confidence limits are starting guesses.
